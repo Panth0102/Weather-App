@@ -1,0 +1,598 @@
+*{
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+    color: aliceblue;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+.container{
+    height: 100vh;
+    width: 100vw;
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 50%, #74b9ff 100%);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    display: flex;
+    transition: all 1s ease-in-out;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+}
+
+.main{
+    padding: 20px 50px 50px 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: transparent;
+    position: relative;
+}
+
+.side_info{
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(20px);
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.temp{
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.temp_c{
+    font-size: 72px;
+    font-weight: 300;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.details{
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.temp_city{
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.city_time{
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.weather_logo{
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+}
+
+.search{
+    display: flex;
+    padding: 10px 20px;
+    gap: 15px;
+    justify-content: space-between;
+}
+
+.city_name{
+    background-color: rgba(255, 255, 224, 0);
+    border: none;
+    padding: 10px;
+    font-size: 20px; 
+    border-bottom: 2px solid white;
+    flex-grow: 1;
+    outline: none;
+}
+
+.city_name::placeholder{
+    color: aliceblue;
+    border: none;
+}
+
+.search_city{
+    background-color: rgba(255, 255, 224, 0);
+    border: none;
+    padding: 8px;
+    font-size: 24px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.search_city:hover{
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.city_list{
+    margin: 0px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 30px;
+}
+
+.city_list p{
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.city_list p:hover{
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+}
+
+.other_details{
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    margin: 20px;
+    padding-bottom: 20px;
+}
+
+.other_details h3{
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.cloudy, .humidity, .wind{
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0px;
+    padding: 10px 15px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.cloudy:hover, .humidity:hover, .wind:hover{
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.cloudy p:first-child, .humidity p:first-child, .wind p:first-child{
+    font-weight: 500;
+}
+
+.cloudper, .humdper, .windper{
+    font-weight: 600;
+}
+/* Respo
+nsive Design */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    .main {
+        padding: 20px;
+        order: 2;
+    }
+    
+    .side_info {
+        width: 100%;
+        order: 1;
+        gap: 30px;
+        padding: 20px 0;
+    }
+    
+    .temp {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .temp_c {
+        font-size: 56px;
+    }
+    
+    .weather_logo {
+        margin-left: 0;
+        justify-content: center;
+    }
+    
+    .city_list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .city_list p {
+        flex: 1;
+        min-width: 120px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .temp_c {
+        font-size: 48px;
+    }
+    
+    .search {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .search_city {
+        align-self: flex-end;
+        padding: 10px 15px;
+    }
+    
+    .city_list {
+        flex-direction: column;
+    }
+    
+    .city_list p {
+        min-width: auto;
+    }
+}
+
+/* Weather Animations */
+@keyframes rainDrop {
+    0% { transform: translateY(-100vh) rotate(10deg); }
+    100% { transform: translateY(100vh) rotate(10deg); }
+}
+
+@keyframes snowFall {
+    0% { transform: translateY(-100vh) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+@keyframes lightning {
+    0%, 90%, 100% { opacity: 0; }
+    5%, 10% { opacity: 1; }
+}
+
+@keyframes cloudMove {
+    0% { transform: translateX(-100px); }
+    100% { transform: translateX(100px); }
+}
+
+@keyframes sunRays {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Subtle weather-specific effects - reduced intensity */
+.container.rainy::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 8px,
+        rgba(255,255,255,0.05) 10px,
+        rgba(255,255,255,0.05) 12px
+    );
+    animation: rainDrop 2s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.container.snowy::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.6), transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,0.6), transparent);
+    animation: snowFall 5s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.container.stormy::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 45%, rgba(255,255,0,0.1) 50%, transparent 55%);
+    animation: lightning 3s infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Remove main section glass effect - keep it transparent */
+.main::before {
+    display: none;
+}
+
+/* Ensure content is properly positioned */
+.main, .side_info {
+    z-index: 2;
+    position: relative;
+}
+
+/* Loading animation */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.temp_c:contains("Loading") {
+    animation: pulse 1.5s infinite;
+}
+
+/* Error state */
+.error {
+    color: #ff6b6b !important;
+    border-color: #ff6b6b !important;
+}
+
+/* Enhanced text shadows for better readability on left side */
+.temp_c, .temp_city, .company h3 {
+    text-shadow: 3px 3px 15px rgba(0,0,0,0.9), 0 0 25px rgba(0,0,0,0.8), 1px 1px 3px rgba(0,0,0,1);
+}
+
+/* Strong text shadow for left side elements */
+.city_time, .weather_logo p {
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.9), 0 0 15px rgba(0,0,0,0.7);
+}
+
+/* Lighter text shadow for right side elements (they have dark background) */
+.other_details h3, .cloudy p, .humidity p, .wind p {
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+/* Improved weather logo styling - remove background for transparency */
+.weather_logo {
+    border-radius: 15px;
+    padding: 15px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+/* Simplified weather effects - removed conflicting overlays */
+
+/* Enhanced glass morphism effect */
+.main, .side_info {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Improved responsive design for transparent background */
+@media (max-width: 768px) {
+    .side_info {
+        background-color: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(25px);
+    }
+    
+    .main {
+        background: transparent;
+    }
+}
+
+/* Better contrast for text on various backgrounds */
+.container.snowy .temp_c,
+.container.snowy .temp_city,
+.container.snowy .company h3 {
+    color: #1a1a1a;
+    text-shadow: 2px 2px 8px rgba(255,255,255,0.9), 0 0 15px rgba(255,255,255,0.7);
+}
+
+/* Ensure good contrast for bright backgrounds */
+.container.sunny .temp_c,
+.container.sunny .temp_city,
+.container.sunny .company h3 {
+    color: #ffffff;
+    text-shadow: 3px 3px 15px rgba(0,0,0,0.9), 0 0 25px rgba(0,0,0,0.8);
+}
+
+/* Subtle animation for weather details */
+.other_details > div {
+    transition: all 0.3s ease;
+}
+
+.other_details > div:hover {
+    transform: translateX(5px);
+    background-color: rgba(255, 255, 255, 0.2);
+}/* Add
+itional weather-specific text contrast */
+.container.fog .temp_c,
+.container.fog .temp_city,
+.container.fog .company h3 {
+    color: #2c3e50;
+    text-shadow: 2px 2px 8px rgba(255,255,255,0.8), 0 0 15px rgba(255,255,255,0.6);
+}
+
+.container.rainy .temp_c,
+.container.rainy .temp_city,
+.container.rainy .company h3 {
+    color: #ffffff;
+    text-shadow: 3px 3px 15px rgba(0,0,0,0.9), 0 0 25px rgba(0,0,0,0.8);
+}
+
+.container.stormy .temp_c,
+.container.stormy .temp_city,
+.container.stormy .company h3 {
+    color: #ffffff;
+    text-shadow: 3px 3px 15px rgba(0,0,0,0.9), 0 0 25px rgba(0,0,0,0.8);
+}
+
+.container.cloudy .temp_c,
+.container.cloudy .temp_city,
+.container.cloudy .company h3 {
+    color: #ffffff;
+    text-shadow: 3px 3px 15px rgba(0,0,0,0.9), 0 0 25px rgba(0,0,0,0.8);
+}
+
+/* Ensure company name is always visible */
+.company h3 {
+    font-weight: 600;
+    font-size: 20px;
+}
+
+/* Better visibility for weather logo text */
+.weather_logo p {
+    font-weight: 500;
+}/* 
+Image loading optimization */
+.container {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+/* Ensure smooth transitions between backgrounds */
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: inherit;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    z-index: -1;
+}
+
+/* Loading state for background images */
+.container.loading {
+    background-color: #2c3e50;
+}
+
+.container.loading::after {
+    content: 'Loading weather...';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 18px;
+    z-index: 10;
+}
+
+/* Fallback for slow internet connections */
+@media (max-width: 768px) {
+    .container {
+        background-attachment: scroll; /* Better performance on mobile */
+    }
+}
+
+/* Optimize for different screen sizes */
+@media (min-width: 1920px) {
+    .container {
+        background-size: 100% 100%; /* Stretch to fit on very large screens */
+    }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .container {
+        image-rendering: -webkit-optimize-contrast;
+    }
+}/* 
+Overcast weather styling */
+.container.overcast .temp_c,
+.container.overcast .temp_city,
+.container.overcast .company h3 {
+    color: #ffffff;
+    text-shadow: 3px 3px 15px rgba(0,0,0,0.9), 0 0 25px rgba(0,0,0,0.8);
+}
+
+/* Fix layout issues */
+.temp {
+    min-height: 120px;
+    align-items: flex-start;
+}
+
+.weather_logo div {
+    max-width: 200px;
+    text-align: right;
+}
+
+.weather_logo p {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Ensure consistent spacing */
+.details {
+    min-width: 200px;
+}
+
+/* Fix mobile layout */
+@media (max-width: 768px) {
+    .weather_logo {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .weather_logo div {
+        text-align: center;
+        max-width: none;
+    }
+    
+    .temp {
+        align-items: center;
+    }
+}/*
+ Fix white line issues */
+* {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    outline: none !important;
+}
+
+.container {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    outline: none !important;
+}
+
+/* Ensure images load properly */
+.container {
+    background-clip: border-box;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+}
+
+/* Fix for mobile browsers */
+@supports (-webkit-touch-callout: none) {
+    .container {
+        background-attachment: scroll;
+        min-height: -webkit-fill-available;
+    }
+}
